@@ -1,0 +1,6 @@
+{
+  "name": "寵物認養管理系統",
+  "description": "一個具備寵物認養、任務管理與個人資料設定的繁體中文 Web App，串接 Firebase Firestore 實作完整資料存取與後端功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

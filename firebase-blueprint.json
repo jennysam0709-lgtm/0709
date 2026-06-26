@@ -1,0 +1,131 @@
+{
+  "entities": {
+    "Pet": {
+      "title": "Pet",
+      "description": "寵物開放認養資料",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "寵物名稱"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["認養中", "已認養"],
+          "description": "認養狀態"
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date",
+          "description": "截止日期"
+        },
+        "breed": {
+          "type": "string",
+          "description": "品種"
+        },
+        "age": {
+          "type": "string",
+          "description": "年齡"
+        },
+        "description": {
+          "type": "string",
+          "description": "寵物描述"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "照片 URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "新增時間"
+        }
+      },
+      "required": ["name", "status", "deadline"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "任務與工作資料",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "任務標題"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["待辦", "已完成"],
+          "description": "任務狀態"
+        },
+        "dueDate": {
+          "type": "string",
+          "format": "date",
+          "description": "到期日期"
+        },
+        "category": {
+          "type": "string",
+          "description": "分類 (工作、任務)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "新增時間"
+        }
+      },
+      "required": ["title", "status", "dueDate"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "使用者個人資料設定",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "暱稱/名稱"
+        },
+        "email": {
+          "type": "string",
+          "description": "聯絡電子信箱"
+        },
+        "phone": {
+          "type": "string",
+          "description": "聯絡電話"
+        },
+        "bio": {
+          "type": "string",
+          "description": "個人簡介"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "頭像 URL"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "更新時間"
+        }
+      },
+      "required": ["displayName", "email"]
+    }
+  },
+  "firestore": {
+    "/pets/{petId}": {
+      "schema": {
+        "$ref": "#/entities/Pet"
+      },
+      "description": "認養寵物清單"
+    },
+    "/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/Task"
+      },
+      "description": "系統工作與任務清單"
+    },
+    "/profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/Profile"
+      },
+      "description": "使用者個人資料"
+    }
+  }
+}
